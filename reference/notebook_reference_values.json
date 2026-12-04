@@ -1,0 +1,232 @@
+{
+  "description": "Numbers read from the saved outputs of notebooks/Stablecoin_Depeg_Project_final.ipynb. Tolerances reflect the rounding shown in those outputs. Checks marked 'last-price' rely on which swap is last within a block: swaps sharing a block timestamp have no exact order unless log_index was pulled, so these use wider tolerances (the notebook itself printed -1,205 and later -1,195 for the implied trough).",
+  "checks": [
+    {
+      "path": "swaps.total",
+      "expected": 449152,
+      "tol": 0
+    },
+    {
+      "path": "swaps.kept",
+      "expected": 423506,
+      "tol": 0
+    },
+    {
+      "path": "swaps.dropped",
+      "expected": 25646,
+      "tol": 0
+    },
+    {
+      "path": "hourly_rows",
+      "expected": 1437,
+      "tol": 0
+    },
+    {
+      "path": "baseline.hours",
+      "expected": 669,
+      "tol": 0
+    },
+    {
+      "path": "baseline.std",
+      "expected": 6.0,
+      "tol": 0.3,
+      "note": "last-price based; wider tolerance"
+    },
+    {
+      "path": "baseline.p99_abs",
+      "expected": 13.0,
+      "tol": 0.5
+    },
+    {
+      "path": "baseline.max_abs",
+      "expected": 17.2,
+      "tol": 0.3
+    },
+    {
+      "path": "peaks.implied (last price).peak_bps",
+      "expected": -1200,
+      "tol": 10,
+      "note": "last-price based; wider tolerance"
+    },
+    {
+      "path": "peaks.implied (VWAP).peak_bps",
+      "expected": -1236,
+      "tol": 1
+    },
+    {
+      "path": "peaks.kraken (last price).peak_bps",
+      "expected": -990,
+      "tol": 1
+    },
+    {
+      "path": "peaks.kraken (VWAP).peak_bps",
+      "expected": -1071,
+      "tol": 1
+    },
+    {
+      "path": "peaks.implied (last price).peak_time",
+      "expected": "2023-03-11T07:00:00+00:00"
+    },
+    {
+      "path": "peaks.kraken (last price).peak_time",
+      "expected": "2023-03-11T12:00:00+00:00"
+    },
+    {
+      "path": "exits.implied (last price).stays above -200",
+      "expected": "2023-03-12T22:00:00+00:00"
+    },
+    {
+      "path": "exits.implied (VWAP).stays above -200",
+      "expected": "2023-03-12T22:00:00+00:00"
+    },
+    {
+      "path": "exits.kraken (last price).stays above -200",
+      "expected": "2023-03-12T22:00:00+00:00"
+    },
+    {
+      "path": "exits.kraken (VWAP).stays above -200",
+      "expected": "2023-03-12T22:00:00+00:00"
+    },
+    {
+      "path": "exits.implied (last price).stays above -100",
+      "expected": "2023-03-13T12:00:00+00:00"
+    },
+    {
+      "path": "exits.implied (VWAP).stays above -100",
+      "expected": "2023-03-13T13:00:00+00:00"
+    },
+    {
+      "path": "exits.kraken (last price).stays above -100",
+      "expected": "2023-03-13T12:00:00+00:00"
+    },
+    {
+      "path": "exits.kraken (VWAP).stays above -100",
+      "expected": "2023-03-13T13:00:00+00:00"
+    },
+    {
+      "path": "first_sustained_inside_baseline_band.1",
+      "expected": "2023-03-13T14:00:00+00:00"
+    },
+    {
+      "path": "first_sustained_inside_baseline_band.24",
+      "expected": "2023-03-15T16:00:00+00:00"
+    },
+    {
+      "path": "half_life.implied (last price).phi",
+      "expected": 0.918,
+      "tol": 0.002
+    },
+    {
+      "path": "half_life.implied (last price).half_life_hours",
+      "expected": 8.1,
+      "tol": 0.2
+    },
+    {
+      "path": "half_life.kraken (last price).phi",
+      "expected": 0.915,
+      "tol": 0.002
+    },
+    {
+      "path": "half_life.kraken (last price).half_life_hours",
+      "expected": 7.8,
+      "tol": 0.2
+    },
+    {
+      "path": "hourly_corr_levels",
+      "expected": 0.98,
+      "tol": 0.01
+    },
+    {
+      "path": "hourly_corr_changes",
+      "expected": 0.79,
+      "tol": 0.01
+    },
+    {
+      "path": "hourly_vwap_gap.std",
+      "expected": 48.08,
+      "tol": 0.1
+    },
+    {
+      "path": "hourly_vwap_corr_changes",
+      "expected": 0.7846,
+      "tol": 0.005
+    },
+    {
+      "path": "minute_gap.count",
+      "expected": 5607,
+      "tol": 0
+    },
+    {
+      "path": "minute_gap.std",
+      "expected": 41.0,
+      "tol": 0.3,
+      "note": "last-price based; wider tolerance"
+    },
+    {
+      "path": "minute_gap.share_over_100bps",
+      "expected": 0.044,
+      "tol": 0.001,
+      "note": "last-price based; wider tolerance"
+    },
+    {
+      "path": "window_sweep.0.n",
+      "expected": 5140,
+      "tol": 0
+    },
+    {
+      "path": "window_sweep.0.std",
+      "expected": 45.77,
+      "tol": 0.1
+    },
+    {
+      "path": "window_sweep.3.n",
+      "expected": 96,
+      "tol": 0
+    },
+    {
+      "path": "window_sweep.3.std",
+      "expected": 48.08,
+      "tol": 0.1
+    },
+    {
+      "path": "kraken_spread_proxy.count",
+      "expected": 3541,
+      "tol": 0
+    },
+    {
+      "path": "kraken_spread_proxy.mean",
+      "expected": 4.49,
+      "tol": 0.05
+    },
+    {
+      "path": "autocorr.1",
+      "expected": 0.89,
+      "tol": 0.01
+    },
+    {
+      "path": "autocorr.15",
+      "expected": 0.39,
+      "tol": 0.01
+    },
+    {
+      "path": "autocorr.60",
+      "expected": 0.24,
+      "tol": 0.02
+    },
+    {
+      "path": "eth_leg.eth_leg_difference.count",
+      "expected": 4880,
+      "tol": 0
+    },
+    {
+      "path": "eth_leg.eth_leg_difference.std",
+      "expected": 9.65,
+      "tol": 0.1
+    },
+    {
+      "path": "eth_leg.gap_kraken_both_legs.std",
+      "expected": 44.3,
+      "tol": 0.1
+    }
+  ]
+}
