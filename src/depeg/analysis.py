@@ -58,6 +58,22 @@ def _desc(s: pd.Series) -> dict:
     return s.describe().to_dict()
 
 
+
+def _check_inputs(data_dir: Path) -> None:
+    """Fail early, with the commands needed, if cached input files are missing."""
+    missing = []
+    if not (C.processed_dir(data_dir) / C.DECODED_SWAPS_FILE).exists():
+        missing.append(("decoded Uniswap swaps", "python scripts/fetch_data.py --source decode  "
+                        "(or --source bigquery first if data/raw/swaps_raw.parquet is also missing)"))
+    if not (C.coinbase_path(data_dir, 3600).exists() and C.coinbase_path(data_dir, 60).exists()):
+        missing.append(("Coinbase ETH-USD candles", "python scripts/fetch_data.py --source coinbase  (a few minutes)"))
+    kdir = C.kraken_dir(data_dir)
+    if not (kdir.exists() and any(kdir.glob("USDCUSD_*.parquet"))):
+        missing.append(("Kraken USDC-USD trades", "python scripts/fetch_data.py --source kraken  (slow: rate-limited)"))
+    if missing:
+        lines = "\n".join(f"  - {what}: {cmd}" for what, cmd in missing)
+        raise SystemExit("Missing input data (see data/README.md):\n" + lines)
+
 # --------------------------------------------------------------------------- main entry point
 def run_analysis(data_dir: Path = C.DATA_DIR, results_dir: Path = C.RESULTS_DIR, make_figures: bool = True,
                  min_notional: float | None = None) -> dict:
@@ -70,6 +86,8 @@ def run_analysis(data_dir: Path = C.DATA_DIR, results_dir: Path = C.RESULTS_DIR,
     tables, figures = results_dir / "tables", results_dir / "figures"
     tables.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
+
+    _check_inputs(data_dir)
 
     # ---- 1. load cached inputs
     decoded = pd.read_parquet(C.processed_dir(data_dir) / C.DECODED_SWAPS_FILE)
