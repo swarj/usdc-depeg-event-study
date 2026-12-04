@@ -104,3 +104,6 @@ the half-life rests on about 50 hourly observations of a staged recovery.
 
 Uniswap v3 swap events: Google BigQuery public Ethereum dataset. ETH-USD candles: Coinbase Exchange public API.
 USDC-USD and ETH-USD trades: Kraken public API. Check each provider's terms before redistributing raw data.
+
+## Reproducing from a fresh clone
+Install, then fetch_data.py --source coinbase, --source kraken (slow), then run_analysis.py. The decoded swaps are already in the repo, so BigQuery isn't needed.
