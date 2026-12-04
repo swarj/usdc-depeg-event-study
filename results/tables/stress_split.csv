@@ -1,0 +1,3 @@
+stress,count,median,std
+False,2837,2.2,20.4
+True,2770,-7.7,53.4
