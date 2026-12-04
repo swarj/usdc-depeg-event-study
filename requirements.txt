@@ -1,0 +1,8 @@
+# Core packages: enough to run scripts/run_analysis.py, scripts/sensitivity.py and the tests.
+# Deliberately free of anything that needs compiling (no Google/cryptography packages).
+pandas>=2.2
+numpy>=1.26
+statsmodels>=0.14
+matplotlib>=3.8
+requests>=2.31
+pyarrow>=15

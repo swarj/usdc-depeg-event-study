@@ -1,0 +1,6 @@
+# Only needed to re-pull the Uniswap swap logs from BigQuery (scripts/fetch_data.py --source bigquery).
+# These packages pull in `cryptography`, which can fail to install on older Python/pip setups.
+# If you already have data/raw/swaps_raw.parquet you do NOT need this file.
+-r requirements.txt
+google-cloud-bigquery>=3.20
+db-dtypes>=1.2

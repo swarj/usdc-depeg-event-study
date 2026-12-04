@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets / environment
+.env
+*.json.key
+service-account*.json
+
+# Large raw pull from BigQuery (hex-encoded logs). Superseded by data/processed/swaps_decoded.parquet.
+data/raw/swaps_raw.parquet
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+results/sensitivity/
+data/raw/kraken/
+data/raw/coinbase/
