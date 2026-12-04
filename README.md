@@ -15,6 +15,9 @@ falls below 1 when USDC is cheap. Uniswap swaps come from raw Ethereum event log
 dataset), decoded in Python. Deviations are reported in basis points from $1 (`-1,000 bps` = $0.90), all
 times are UTC, and swaps under 100 USDC are dropped because rounding makes their prices unreliable.
 
+<img width="3454" height="2076" alt="usdc_depeg_methodology_final" src="https://github.com/user-attachments/assets/e992608f-ee25-4f6f-8729-0bfc49b15dbf" />
+
+
 ## Headline results
 
 (Quoted from the notebook; the exact values for your run are in `results/summary.json`.)
