@@ -1,0 +1,11 @@
+
+cd ~/projects/usdc-depeg-event-study
+source .venv/bin/activate
+pip install jupyter
+pip install -e .          # optional: makes `depeg` importable; the notebook also works without it
+
+
+python scripts/fetch_data.py --source coinbase
+python scripts/fetch_data.py --source kraken        # slow; add --skip-eth to leave out the ETH-USD trades
+
+jupyter notebook notebooks/usdc_depeg_event_study.ipynb
