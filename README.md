@@ -4,7 +4,7 @@ When Silicon Valley Bank failed in March 2023, USDC fell well below $1. This pro
 showed up on a decentralized exchange (Uniswap v3) compared with a centralized one (Kraken)**, how quickly
 each recovered, and how far the two measures can be trusted to agree.
 
-## Method in one paragraph
+## Method
 
 Kraken quotes USDC in dollars directly. Uniswap does not, so USDC's dollar value is *backed out*: the Uniswap
 USDC/WETH pool says how many USDC buy one ETH, Coinbase says how many dollars buy one ETH, and
@@ -20,20 +20,20 @@ times are UTC, and swaps under 100 USDC are dropped because rounding makes their
 
 ## Headline results
 
-(Quoted from the notebook; the exact values for your run are in `results/summary.json`.)
+(Quoted from the notebook; the exact values for the run are in `results/summary.json`.)
 
 - **Depth.** The implied series bottomed at about **-1,195 bps (USDC near $0.88) on 2023-03-11 07:00 UTC**;
   Kraken's hourly VWAP bottomed near -1,071 bps in the same hour. In 669 calm hours before the event the
-  implied series had a standard deviation of 6.1 bps, so the trough is roughly 197 baseline standard deviations.
+  implied series had a standard deviation of 6.1 bps, so the trough is roughly 197x baseline standard deviation.
 - **Recovery timing agrees across venues.** Both stayed within 200 bps of par from **Mar 12 22:00 UTC** and
-  within 100 bps from **Mar 13 12:00-13:00 UTC**. The recovery was staged (fast fall, a roughly day-long
+  within 100 bps from **Mar 13 12:00-13:00 UTC**. The recovery was in stages (fast fall, a roughly day-long
   plateau, then step-like drops), so the fitted half-life (about 8 hours, wide interval) is only a crude summary.
 - **The measures agree in direction, not exactly in level.** Correlation of hourly changes is about 0.79; the
   gap between them has a standard deviation of roughly 45-50 bps, concentrated in stress, and persists for tens of
-  minutes. It is **not** explained by stale closes, the averaging window, bid-ask bounce on Kraken, or the source
+  minutes. It is not explained by stale closes, the averaging window, bid-ask bounce on Kraken, or the source
   of the ETH dollar price. Its cause is left open.
 
-## Repository layout
+## Repo layout
 
 ```
 src/depeg/           the analysis package
@@ -98,9 +98,9 @@ trades. Existing files are never re-downloaded unless `--force` is given.
 ## Limitations (summary; the full list is at the end of the notebook)
 
 One event and one stablecoin, so results are descriptive. The implied price mixes two venues and depends on the
-pool's ETH price, so it can pick up non-USDC effects. Only one Uniswap pool is analysed. The main comparison is
+pool's ETH price, so it can pick up non-USDC effects. Only one Uniswap pool is analyzed. The main comparison is
 hourly (minute data covers Mar 10-13 only); Kraken data covers Mar 9-13 only, so there is no Kraken baseline.
-The implied *last-price* series depends on the order of swaps that share a block timestamp, which the saved pull does not record (`results/summary.json` reports how ambiguous this is); VWAP-based results are unaffected, and `fetch_data.py --source bigquery --with-log-index` pulls the exact order. Threshold choices (-500/-200/-100 bps, the 13 bps baseline band, sustained-recovery lengths) are judgment calls, and
+The implied last price series depends on the order of swaps that share a block timestamp, which the saved pull does not record (`results/summary.json` reports how ambiguous this is); VWAP-based results are unaffected, and `fetch_data.py --source bigquery --with-log-index` pulls the exact order. Threshold choices (-500/-200/-100 bps, the 13 bps baseline band, sustained-recovery lengths) are judgment calls, and
 the half-life rests on about 50 hourly observations of a staged recovery.
 
 ## Data sources
